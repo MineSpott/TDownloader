@@ -1,4 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#101010"/>
-<path d="M256 88v232m-92-92 92 92 92-92M112 374h288" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <style>
+    .tile { fill: #111111; }
+    .logo { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #ffffff; }
+      .logo { fill: #111111; }
+    }
+  </style>
+  <rect class="tile" width="512" height="512" rx="112"/>
+  <text class="logo" x="256" y="286"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    font-family="Michroma, Arial, sans-serif"
+    font-size="112"
+    font-weight="400"
+    letter-spacing="2">&lt;T&gt;</text>
 </svg>
