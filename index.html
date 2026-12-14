@@ -4,13 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon.svg">
 <title>TDownloader</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -803,14 +796,6 @@ const platforms = {
     icon:"https://cdn.simpleicons.org/spotify/1DB954",
     placeholder:"Tempel link Spotify di sini...",
     endpoint:"/spotify"
-  },
-  youtube: {
-    name:"YouTube",
-    icon:"https://cdn.simpleicons.org/youtube/FF0000",
-    placeholder:"Tempel link YouTube di sini...",
-    endpoint:"/ytmp4",
-    type:"video",
-    quality:"720p"
   }
 };
 
@@ -1066,11 +1051,11 @@ marquee.addEventListener("click",event => {
 
 async function fetchDownloader(key,url) {
   const platform = platforms[key];
-  const params = new URLSearchParams({url});
-  if (platform.type) params.set("type",platform.type);
-  if (platform.quality) params.set("quality",platform.quality);
-
-  const endpoint = API_BASE + platform.endpoint + "?" + params.toString();
+  const endpoint =
+    API_BASE +
+    platform.endpoint +
+    "?url=" +
+    encodeURIComponent(url);
 
   const response = await fetch(endpoint,{
     method:"GET",
@@ -1529,73 +1514,17 @@ function renderResult(key,response) {
     }
 
     case "pinterest": {
-      const data = response.data || {};
-      const post = data.post || response.result?.post || {};
-      const media = data.content || response.result?.content || {};
-      const images = Array.isArray(media.images) ? media.images : [];
-      const videos = Array.isArray(media.videos) ? media.videos : [];
-      const imageUrl =
-        data.image_url ||
-        data.download_url ||
-        data.image ||
-        data.url ||
-        images.find(item => item.name === "orig")?.url ||
-        images.find(item => item.name === "736x")?.url ||
-        images[0]?.url;
-      const videoUrl = data.video_url || data.video || videos[0]?.url;
+      const items = response.data || [];
 
-      if (imageUrl) {
+      items.forEach((item,index) => {
         content.appendChild(createResultItem(
-          post.title || "Pinterest Image",
-          [data.user?.fullName || data.user?.username ? "@" + (data.user.username || data.user.fullName) : "", "Gambar Pinterest"].filter(Boolean).join(" • "),
-          imageUrl,
-          imageUrl
+          "Pinterest media " + (index + 1),
+          item.width && item.height ? item.width + " × " + item.height : "",
+          item.url
         ));
-      }
+      });
 
-      if (videoUrl) {
-        content.appendChild(createResultItem(
-          post.title || "Pinterest Video",
-          "Video Pinterest",
-          videoUrl,
-          imageUrl
-        ));
-      }
-
-      if (!imageUrl && !videoUrl) {
-        [...images,...videos].forEach((item,index) => {
-          if (!item?.url) return;
-          content.appendChild(createResultItem(
-            "Pinterest media " + (index + 1),
-            item.width && item.height ? item.width + " × " + item.height : "",
-            item.url,
-            item.url
-          ));
-        });
-      }
-
-      if (!content.children.length) throw new Error("Media Pinterest tidak ditemukan.");
-      if (post.description || post.title) {
-        content.appendChild(createText("small",post.description || post.title,""));
-      }
-      break;
-    }
-
-    case "youtube": {
-      const data = response.data || {};
-      const file = data.url;
-      if (!file) throw new Error("Link video YouTube tidak ditemukan dalam respons API.");
-
-      content.appendChild(createResultItem(
-        response.title || "YouTube Video",
-        [response.channel, response.duration, data.quality, data.size].filter(Boolean).join(" • "),
-        file,
-        response.thumbnail
-      ));
-
-      if (data.filename) {
-        content.appendChild(createText("small","File: " + data.filename));
-      }
+      if (!items.length) throw new Error("Media Pinterest tidak ditemukan.");
       break;
     }
   }
@@ -1626,14 +1555,6 @@ $("downloadForm").addEventListener("submit",async event => {
 
     if (key === "soundcloud" && !soundCloudValidateURL(url)) {
       throw new Error("Masukkan link SoundCloud yang valid.");
-    }
-
-    if (key === "youtube" && !/(^|\\.)((youtube\\.com)|(youtu\\.be))$/i.test(parsed.hostname)) {
-      throw new Error("Masukkan link YouTube yang valid.");
-    }
-
-    if (key === "pinterest" && !/(^|\\.)(pinterest\\.com|pin\\.it)$/i.test(parsed.hostname)) {
-      throw new Error("Masukkan link Pinterest yang valid.");
     }
 
   } catch(error) {
@@ -1682,15 +1603,6 @@ renderMarquee();
 renderPlatformGrid();
 selectPlatform("tiktok");
 updateClearButton();
-</script>
-<script>
-/* PWA SERVICE WORKER */
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
-      .catch(error => console.error("PWA service worker registration failed:", error));
-  });
-}
 </script>
 </body>
 </html>
