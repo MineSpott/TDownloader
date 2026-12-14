@@ -4,6 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
 <title>TDownloader</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1603,6 +1610,15 @@ renderMarquee();
 renderPlatformGrid();
 selectPlatform("tiktok");
 updateClearButton();
+</script>
+<script>
+/* PWA SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+      .catch(error => console.error("PWA service worker registration failed:", error));
+  });
+}
 </script>
 </body>
 </html>
