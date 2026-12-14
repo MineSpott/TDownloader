@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courgette&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
 
 <style>
@@ -109,6 +109,7 @@ header {
   flex-shrink:0;
   width:40px;
   height:40px;
+  padding:0;
   border-radius:12px;
   background:var(--logo-bg);
   color:var(--logo-text);
@@ -119,17 +120,17 @@ header {
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:2px;
-  font-family:"Michroma",sans-serif;
-  font-size:12px;
+  width:100%;
+  height:100%;
+  font-family:"Courgette",cursive;
+  font-size:23px;
   font-weight:400;
   line-height:1;
-  letter-spacing:0;
+  letter-spacing:-1px;
   white-space:nowrap;
-  transform:translateY(-.5px);
+  transform:translate(0,1px);
+  text-align:center;
 }
-
-.brand-mark-text span {display:block}
 
 .header-actions {
   display:flex;
@@ -597,7 +598,6 @@ footer {
   color:#fff;
 }
 
-/* TikTok logo hitam menjadi putih ketika menu aktif */
 [data-theme="light"] .marquee-item.active[data-platform="tiktok"] .marquee-icon img {
   filter:brightness(0) invert(1);
 }
@@ -671,7 +671,7 @@ footer {
 <header>
   <div class="brand">
     <div class="brand-mark" aria-label="TDownloader logo">
-      <span class="brand-mark-text" aria-hidden="true"><span>&lt;</span><span>T</span><span>&gt;</span></span>
+      <span class="brand-mark-text" aria-hidden="true">&lt;T&gt;</span>
     </div>
     TDownloader
   </div>
