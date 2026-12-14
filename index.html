@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Michroma&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" rel="stylesheet">
 
 <style>
@@ -24,7 +24,8 @@
   --accent:#fff;
   --accent-text:#111;
   --icon-bg:#292929;
-  --success:#50d890;
+  --logo-bg:#fff;
+  --logo-text:#111;
   --danger:#ff6565;
   --shadow:0 20px 60px rgba(0,0,0,.22);
 }
@@ -41,6 +42,8 @@
   --accent:#171717;
   --accent-text:#fff;
   --icon-bg:#ededed;
+  --logo-bg:#111;
+  --logo-text:#fff;
   --shadow:0 20px 60px rgba(0,0,0,.06);
 }
 
@@ -100,18 +103,33 @@ header {
 }
 
 .brand-mark {
-  display:grid;
-  place-items:center;
-  width:37px;
-  height:37px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  width:40px;
+  height:40px;
   border-radius:12px;
-  background:var(--accent);
-  color:var(--accent-text);
+  background:var(--logo-bg);
+  color:var(--logo-text);
+  transition:background .25s,color .25s;
 }
 
-.brand-mark .material-symbols-rounded {
-  font-size:22px;
+.brand-mark-text {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  font-family:"Michroma",sans-serif;
+  font-size:12px;
+  font-weight:400;
+  line-height:1;
+  letter-spacing:0;
+  white-space:nowrap;
+  transform:translateY(-.5px);
 }
+
+.brand-mark-text span {display:block}
 
 .header-actions {
   display:flex;
@@ -203,9 +221,7 @@ h1 span {color:var(--muted)}
   transition:border .2s;
 }
 
-.input-box:focus-within {
-  border-color:var(--muted);
-}
+.input-box:focus-within {border-color:var(--muted)}
 
 .input-field {
   display:flex;
@@ -226,9 +242,7 @@ h1 span {color:var(--muted)}
   font-size:14px;
 }
 
-.input-box input::placeholder {
-  color:var(--muted);
-}
+.input-box input::placeholder {color:var(--muted)}
 
 .input-clear {
   display:none;
@@ -245,10 +259,7 @@ h1 span {color:var(--muted)}
 
 .input-clear.show {display:flex}
 .input-clear:hover {opacity:.7}
-
-.input-clear .material-symbols-rounded {
-  font-size:19px;
-}
+.input-clear .material-symbols-rounded {font-size:19px}
 
 .download-btn {
   width:100%;
@@ -464,7 +475,7 @@ h1 span {color:var(--muted)}
 
 .platform-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:10px;
 }
 
@@ -558,10 +569,7 @@ h1 span {color:var(--muted)}
 }
 
 .developer-divider {opacity:.5}
-
-.developer-btn .material-symbols-rounded {
-  font-size:14px;
-}
+.developer-btn .material-symbols-rounded {font-size:14px}
 
 /* FOOTER */
 
@@ -571,6 +579,27 @@ footer {
   color:var(--muted);
   font-size:11px;
   line-height:1.8;
+}
+
+/* FIX MARQUEE LIGHT MODE */
+
+[data-theme="light"] .marquee-item {
+  color:#171717;
+}
+
+[data-theme="light"] .marquee-item.active {
+  background:#171717;
+  color:#fff;
+  border-color:#171717;
+}
+
+[data-theme="light"] .marquee-item.active .marquee-icon {
+  color:#fff;
+}
+
+/* TikTok logo hitam menjadi putih ketika menu aktif */
+[data-theme="light"] .marquee-item.active[data-platform="tiktok"] .marquee-icon img {
+  filter:brightness(0) invert(1);
 }
 
 /* MOBILE */
@@ -641,8 +670,8 @@ footer {
 
 <header>
   <div class="brand">
-    <div class="brand-mark">
-      <span class="material-symbols-rounded">download</span>
+    <div class="brand-mark" aria-label="TDownloader logo">
+      <span class="brand-mark-text" aria-hidden="true"><span>&lt;</span><span>T</span><span>&gt;</span></span>
     </div>
     TDownloader
   </div>
@@ -670,21 +699,9 @@ footer {
   <form id="downloadForm">
     <div class="input-box">
       <div class="input-field">
-        <input
-          id="urlInput"
-          type="url"
-          placeholder="Tempel link TikTok di sini..."
-          autocomplete="url"
-          required
-        >
+        <input id="urlInput" type="url" placeholder="Tempel link TikTok di sini..." autocomplete="url" required>
 
-        <button
-          class="input-clear"
-          id="clearInput"
-          type="button"
-          aria-label="Hapus link"
-          title="Hapus link"
-        >
+        <button class="input-clear" id="clearInput" type="button" aria-label="Hapus link" title="Hapus link">
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
@@ -717,7 +734,7 @@ footer {
 
   <div class="section-label">
     <span>Semua tools</span>
-    <small>8 platform tersedia</small>
+    <small>6 platform tersedia</small>
   </div>
 
   <div class="platform-grid" id="platformGrid"></div>
@@ -725,12 +742,7 @@ footer {
 </main>
 
 <div class="developer-wrap">
-  <a
-    class="developer-btn"
-    href="https://www.instagram.com/tmzxz_/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
+  <a class="developer-btn" href="https://www.instagram.com/tmzxz_/" target="_blank" rel="noopener noreferrer">
     <span>Developer</span>
     <span class="developer-divider">|</span>
     <strong>@tmzxz_</strong>
@@ -761,12 +773,6 @@ const platforms = {
     placeholder:"Tempel link Instagram di sini...",
     endpoint:"/sanapsave"
   },
-  capcut: {
-    name:"CapCut",
-    icon:null,
-    placeholder:"Tempel link CapCut di sini...",
-    endpoint:"/capcut"
-  },
   tiktok: {
     name:"TikTok",
     icon:"https://cdn.simpleicons.org/tiktok",
@@ -779,20 +785,14 @@ const platforms = {
     placeholder:"Tempel link SoundCloud di sini...",
     endpoint:"/soundcloud"
   },
-  mediafire: {
-    name:"MediaFire",
-    icon:"https://cdn.simpleicons.org/mediafire/1299F3",
-    placeholder:"Tempel link MediaFire di sini...",
-    endpoint:"/mediafire"
-  },
   pinterest: {
     name:"Pinterest",
     icon:"https://cdn.simpleicons.org/pinterest/BD081C",
     placeholder:"Tempel link Pinterest di sini...",
     endpoint:"/pin"
   },
-  spotifyv2: {
-    name:"Spotify V2",
+  spotify: {
+    name:"Spotify",
     icon:"https://cdn.simpleicons.org/spotify/1DB954",
     placeholder:"Tempel link Spotify di sini...",
     endpoint:"/spotify"
@@ -800,6 +800,7 @@ const platforms = {
 };
 
 let selectedPlatform = "tiktok";
+
 const $ = id => document.getElementById(id);
 
 /* CLEAR INPUT */
@@ -823,27 +824,6 @@ clearInput.addEventListener("click",() => {
 /* LOGOS */
 
 function createLogo(key) {
-  if (key === "capcut") {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 25 24");
-    svg.setAttribute("width","21");
-    svg.setAttribute("height","21");
-
-    const path = document.createElementNS("http://www.w3.org/2000/svg","path");
-    path.setAttribute("d","M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z");
-    path.setAttribute("fill","currentColor");
-    svg.appendChild(path);
-    return svg;
-  }
-
-  const fallback = document.createElement("span");
-
-  if (!platforms[key].icon) {
-    fallback.textContent = platforms[key].name.charAt(0);
-    fallback.style.fontWeight = "800";
-    return fallback;
-  }
-
   const img = document.createElement("img");
   img.src = platforms[key].icon;
   img.alt = "";
@@ -851,6 +831,7 @@ function createLogo(key) {
   img.draggable = false;
 
   img.onerror = () => {
+    const fallback = document.createElement("span");
     fallback.textContent = platforms[key].name.charAt(0);
     fallback.style.fontWeight = "800";
     img.replaceWith(fallback);
@@ -927,8 +908,8 @@ function renderPlatformGrid() {
 
     info.append(title,subtitle);
     button.append(icon,info);
-
     button.addEventListener("click",() => selectPlatform(key));
+
     grid.appendChild(button);
   });
 }
@@ -1483,16 +1464,6 @@ function renderResult(key,response) {
       break;
     }
 
-    case "capcut": {
-      const data = response.data || {};
-      content.appendChild(createResultItem(
-        response.caption || "CapCut video",
-        "Video",
-        data.url
-      ));
-      break;
-    }
-
     case "tiktok": {
       const links = response.download_links || [];
 
@@ -1522,7 +1493,7 @@ function renderResult(key,response) {
       return;
     }
 
-    case "spotifyv2": {
+    case "spotify": {
       const data = response.data || {};
 
       content.appendChild(createResultItem(
@@ -1533,19 +1504,12 @@ function renderResult(key,response) {
       ));
 
       if (data.preview && data.preview !== data.url) {
-        content.appendChild(createResultItem("Audio preview","Preview audio",data.preview));
+        content.appendChild(createResultItem(
+          "Audio preview",
+          "Preview audio",
+          data.preview
+        ));
       }
-      break;
-    }
-
-    case "mediafire": {
-      const data = response.data || {};
-
-      content.appendChild(createResultItem(
-        data.title || "MediaFire file",
-        [data.size,data.extension,data.mime].filter(Boolean).join(" • "),
-        data.url
-      ));
       break;
     }
 
