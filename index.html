@@ -49,7 +49,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -144,26 +143,38 @@ header {
   border-radius: 30px;
 }
 
-.hero {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 45px;
+/* ADVERTISEMENT */
+
+.ad-mobile {
+  display: none;
+  width: 320px;
+  height: 50px;
+  max-width: 100%;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  justify-content: center;
+  align-items: center;
 }
 
-h1 {
-  margin: 0;
-  font: 700 clamp(36px, 7vw, 65px)/1.08 "Space Grotesk", sans-serif;
-  letter-spacing: -3px;
+.ad-desktop {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 160px;
+  height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
 }
 
-h1 span { color: var(--muted); }
+.ad-left { left: 10px; }
+.ad-right { right: 10px; }
 
-.hero p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 15px;
-  max-width: 500px;
-  margin: 18px auto 0;
+.ad-desktop iframe {
+  max-width: 100%;
+  border: 0;
 }
 
 .panel {
@@ -279,8 +290,6 @@ h1 span { color: var(--muted); }
 
 .download-btn:hover { opacity: .85; }
 .download-btn:disabled { opacity: .5; cursor: not-allowed; }
-
-/* PROGRESS BAR */
 
 .loading {
   display: none;
@@ -605,10 +614,11 @@ footer {
     padding-top: 17px;
   }
 
-  header { margin-bottom: 48px; }
+  header { margin-bottom: 30px; }
   .version { display: none; }
-  .hero { margin-bottom: 30px; }
-  h1 { letter-spacing: -2px; }
+
+  .ad-mobile { display: flex; }
+  .ad-desktop { display: none; }
 
   .panel {
     padding: 17px;
@@ -631,6 +641,10 @@ footer {
   .result-item { align-items: flex-start; }
 }
 
+@media(min-width:651px) and (max-width:1350px) {
+  .ad-desktop { display: none; }
+}
+
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -643,6 +657,35 @@ footer {
 </head>
 
 <body>
+
+<!-- MOBILE BANNER: POSISI PALING ATAS -->
+<div class="ad-mobile">
+  <script>
+    atOptions = {
+      'key' : '92e18e34fd7caf391315a21179bdea38',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bellnewyork.org/22/92e18e34fd7caf391315a21179bdea38"></script>
+</div>
+
+<!-- DESKTOP ADVERTISEMENT -->
+<div class="ad-desktop ad-left">
+  <script>
+    atOptions = {
+      'key' : '220466bc29e7e75094581ffdc1023b07',
+      'format' : 'iframe',
+      'height' : 600,
+      'width' : 160,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bellnewyork.org/22/220466bc29e7e75094581ffdc1023b07"></script>
+</div>
+
 <div class="app">
 
 <header>
@@ -661,10 +704,7 @@ footer {
   </div>
 </header>
 
-<section class="hero">
-  <h1>Download anything.<br><span>One simple place.</span></h1>
-  <p>Download media favorit dari berbagai platform dalam satu tempat. Tempel link dan mulai proses.</p>
-</section>
+<!-- HERO DIHAPUS -->
 
 <main class="panel">
 
@@ -743,6 +783,9 @@ footer {
 </footer>
 
 </div>
+
+<!-- DESKTOP ADVERTISEMENT KANAN -->
+<!-- Slot kanan menunggu kode unit iklan desktop kedua. -->
 
 <script>
 "use strict";
@@ -1387,18 +1430,9 @@ function getYouTubeVideoId(value) {
 }
 
 const YOUTUBE_QUALITIES = [
-  "2160p60",
-  "2160p",
-  "1440p60",
-  "1440p",
-  "1080p60",
-  "1080p",
-  "720p60",
-  "720p",
-  "480p",
-  "360p",
-  "240p",
-  "144p"
+  "2160p60", "2160p", "1440p60", "1440p",
+  "1080p60", "1080p", "720p60", "720p",
+  "480p", "360p", "240p", "144p"
 ];
 
 function getYouTubeResponseData(response) {
